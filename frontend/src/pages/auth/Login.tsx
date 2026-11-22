@@ -84,10 +84,23 @@ export default function Login() {
 
         <div className="divider">OR EMAIL</div>
 
+        {/* 시연용 계정. 누르면 아이디·비밀번호가 채워진다 */}
+        <div style={{ border: '1px dashed var(--line, #ccc)', borderRadius: 10, padding: '10px 12px', marginBottom: 14 }}>
+          <div className="desc" style={{ marginBottom: 8 }}>체험용 계정 · 누르면 자동 입력됩니다 (비밀번호 1234)</div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {[['user@a.a', '팀원'], ['admin@a.a', '관리자']].map(([id, label]) => (
+              <button key={id} type="button" className="btn" style={{ padding: '6px 10px', fontSize: 12 }}
+                onClick={() => { setEmail(id); setPassword('1234'); }}>
+                {label} {id}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <form className="form" onSubmit={submit}>
           <div>
             <label>아이디 (또는 이메일)</label>
-            <input type="text" value={email} placeholder="테스트: user@a.a · admin@a.a / 비밀번호: 1234" onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+            <input type="text" value={email} placeholder="이메일" onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
           </div>
           <div>
             <label>비밀번호</label>
