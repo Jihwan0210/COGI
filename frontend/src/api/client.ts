@@ -630,10 +630,6 @@ export const getNotifications = (loginId) =>
 export const dismissNotification = (id) =>
   USE_MOCK ? mock({ ok: true }) : http('DELETE', `/api/notifications/${id}`);
 
-// API-054 GET /api/admin/system/review-latency — 리뷰 응답시간 지표 (FR-77, 목표 수치는 문서상 미확정)
-export const getReviewLatency = (from, to) =>
-  USE_MOCK ? mock({ avgSec: 42, p95Sec: 88, targetSec: 60 }) : http('GET', `/api/admin/system/review-latency?from=${from}&to=${to}`);
-
 // API-014 GET /api/admin/ai-usage — 토큰 사용량/비용 (403은 백엔드 @PreAuthorize)
 export const adminAiUsage = (from, to) =>
   USE_MOCK ? mock([M.mockUsageLog]) : http('GET', `/api/admin/ai-usage?from=${from}&to=${to}`);

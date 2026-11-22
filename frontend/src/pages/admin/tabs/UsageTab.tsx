@@ -22,7 +22,7 @@ const vendorOf = (m) => VENDORS.find((v) => v.match((m || '').toLowerCase()))?.k
 const BUDGET_USD = 10; // 벤더별 상한 $10 — 이 금액의 토큰 환산치가 바의 100%
 const WARN_PCT = 90;   // 예산 90% 넘으면 경고 — 누적바가 붉어지고 상단 배너 + 토스트로 알린다
 
-export default function UsageTab({ usage, range, setRange, latency, providerUsage = [], notify }) {
+export default function UsageTab({ usage, range, setRange, providerUsage = [], notify }) {
   // 명세(credit_usage 비고): 관리자 전체 비용상한은 두지 않는다 — 합계는 참고용 표기만
   const totalCost = usage.reduce((a, u) => a + Number(u.cost || 0), 0);
 
@@ -155,11 +155,6 @@ export default function UsageTab({ usage, range, setRange, latency, providerUsag
         <span className="note sm">~</span>
         <input type="date" value={range.to} onChange={(e) => setRange((r) => ({ ...r, to: e.target.value }))} />
         <span className="chip navy ml-auto">기간 합계 ${totalCost.toFixed(4)}</span>
-        {latency && (
-          <span className={`chip ${latency.p95Sec > latency.targetSec ? 'hi' : 'low'}`} title="리뷰 응답시간 (API-054)">
-            응답 평균 {latency.avgSec}s · p95 {latency.p95Sec}s / 목표 {latency.targetSec}s
-          </span>
-        )}
       </div>
       {/* 일자별 사용량 그래프 — 날짜×모델로 묶어 모델별 선 그래프로 시각화 */}
       <div className="panel">
